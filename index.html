@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>EarlyMove 5M Spot Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">BINANCE SPOT · HISTORICAL PATTERN RESEARCH</div>
+    <h1>EARLYMOVE <span>5M</span></h1>
+  </div>
+  <div class="status-wrap"><span class="dot" id="dot"></span><span id="status">Preparing scanner…</span></div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Research scanner — not a trading bot.</strong>
+    It studies previous 5-minute candle setups and checks how similar setups performed next. Signals are estimates, not predictions or guaranteed profits.
+  </section>
+
+  <section class="stats">
+    <article><label>Markets loaded</label><strong id="marketCount">0 / 100</strong></article>
+    <article><label>Potential setups</label><strong id="signalCount">0</strong></article>
+    <article><label>Historical samples</label><strong id="sampleCount">—</strong></article>
+    <article><label>Last refresh</label><strong id="updated">—</strong></article>
+  </section>
+
+  <section class="panel controls">
+    <div class="control-grow">
+      <label for="search">Find coin</label>
+      <input id="search" placeholder="Search BTC, ETH, SOL…">
+    </div>
+    <div>
+      <label for="filter">Show</label>
+      <select id="filter">
+        <option value="all">All markets</option>
+        <option value="signal">Potential setups only</option>
+        <option value="strong">Higher-confidence only</option>
+      </select>
+    </div>
+    <button id="refresh">Refresh history</button>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="panel-head">
+      <div><h2>Live 5-minute scanner</h2><p>Sorted by historical average net outcome</p></div>
+      <span class="tag">SPOT · LONG BIAS</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Coin</th><th>Price</th><th>5m move</th><th>Vol ratio</th>
+            <th>Similar setups</th><th>Win rate</th><th>Avg net next 5m</th>
+            <th>Spread</th><th>Signal</th>
+          </tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="9" class="empty">Loading historical candles. This may take a few minutes…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="details-grid">
+    <article class="panel">
+      <h2>How a signal is selected</h2>
+      <ol>
+        <li>Downloads historical Binance 5-minute candles.</li>
+        <li>Measures candle body, range, volume expansion, momentum and RSI.</li>
+        <li>Finds previous candles with a similar setup.</li>
+        <li>Measures the next 5-minute return after those historical setups.</li>
+        <li>Deducts estimated round-trip fees and slippage.</li>
+        <li>Checks the live bid/ask spread before showing a potential setup.</li>
+      </ol>
+    </article>
+    <article class="panel">
+      <h2>Important limitations</h2>
+      <ul>
+        <li>Historical similarity does not establish a reliable edge.</li>
+        <li>Fee and slippage inputs are estimates; your Binance fee tier may differ.</li>
+        <li>Displayed spread is not a guarantee of execution at that price.</li>
+        <li>Only closed 5-minute candles are used for pattern signals.</li>
+        <li>Test signals on paper before risking money.</li>
+      </ul>
+      <div class="settings">
+        <label for="fee">Estimated fee per side (%)</label>
+        <input id="fee" type="number" min="0" max="1" step="0.01" value="0.10">
+        <label for="slippage">Estimated slippage per side (%)</label>
+        <input id="slippage" type="number" min="0" max="1" step="0.01" value="0.05">
+        <button id="applyCosts" class="secondary">Apply cost estimates</button>
+      </div>
+    </article>
+  </section>
+  <footer>EarlyMove 5M Spot Lab · Public Binance market data · No API key · No orders are placed</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
